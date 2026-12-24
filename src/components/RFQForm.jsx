@@ -336,34 +336,33 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 border-t border-[#E2E8F0] pt-5 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#0F172A] bg-[#0F172A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto"
-        >
-          <span>{isConfigured ? 'Validate & Send via WhatsApp' : 'Validate & Preview Inquiry'}</span>
-        </button>
-
-        {isConfigured && generatedPreview?.whatsappUrl ? (
-          <a
-            href={generatedPreview.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+        {isConfigured ? (
+          <button
+            type="submit"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-5 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:shadow-[inset_0_0_0_1px_#0F172A] active:border-[#0F172A] active:shadow-[inset_0_0_0_2px_#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
           >
             <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-            <span>Open WhatsApp Chat</span>
-          </a>
-        ) : (
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Live WhatsApp submission is currently unavailable in this portfolio demonstration."
-            className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-5 py-3 text-sm font-semibold text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
-          >
-            <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-            <span>WhatsApp Integration Coming Soon</span>
+            <span>Send Inquiry on WhatsApp</span>
           </button>
+        ) : (
+          <>
+            <button
+              type="submit"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#0F172A] bg-[#0F172A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto"
+            >
+              <span>Validate &amp; Preview Inquiry</span>
+            </button>
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Live WhatsApp submission is currently unavailable in this portfolio demonstration."
+              className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-5 py-3 text-sm font-semibold text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
+            >
+              <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
+              <span>WhatsApp Integration Coming Soon</span>
+            </button>
+          </>
         )}
       </div>
 
