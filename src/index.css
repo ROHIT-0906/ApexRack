@@ -2,6 +2,7 @@
 
 @theme {
   --color-canvas: #F8FAFC;
+  --color-alt: #F4F6F8;
   --color-navy: #0F172A;
   --color-border: #E2E8F0;
   --color-safety: #EA580C;
@@ -44,12 +45,12 @@
   }
 
   section[id] {
-    scroll-margin-top: 9rem;
+    scroll-margin-top: 4.75rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     section[id] {
-      scroll-margin-top: 7.5rem;
+      scroll-margin-top: 5rem;
     }
   }
 
@@ -74,5 +75,29 @@
 
   select::picker-icon {
     display: none;
+  }
+}
+
+/* Progressive-enhancement scroll reveals (visible by default unless reveal system initializes) */
+html[data-reveal-ready="true"] .reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-reveal-ready="true"] .reveal-item[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal-ready="true"] .reveal-item,
+  html[data-reveal-ready="true"] .reveal-item[data-revealed="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
   }
 }

@@ -33,6 +33,6 @@ export function buildWhatsAppUrl(message) {
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
 }
 
-export function formatRfqMessage({ system, qtyArea, load, location, contact }) {
-  return `Bulk Racking Inquiry — System: ${system} | Qty/Area: ${qtyArea} | Load: ${load} | Location: ${location} | From: ${contact}`
+export function formatRfqMessage({ name, phone, city, system, qtyArea }) {
+  return `Bulk Racking Inquiry — Name: ${name} | Phone: ${phone} | City: ${city} | System: ${system} | Approx. Area/Quantity: ${qtyArea}`
 }

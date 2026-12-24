@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { FAQ_ITEMS } from '../data/siteContent'
+import ScrollReveal from './ScrollReveal'
 
 export default function FaqSection() {
   const [openId, setOpenId] = useState(FAQ_ITEMS[0]?.id || '')
@@ -13,35 +14,35 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-b border-[#E2E8F0] bg-white"
+      className="border-b border-[#E2E8F0] bg-[#F4F6F8]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 lg:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-              TECHNICAL FAQ // SPECIFICATIONS &amp; LOGISTICS
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <ScrollReveal className="min-w-0 lg:col-span-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
+              TECHNICAL FAQ
             </p>
             <h2
               id="faq-heading"
-              className="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
+              className="mt-2.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
             >
-              Frequently Asked Engineering &amp; Order Questions
+              Specifications &amp; Order Questions
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              Answers below reflect only the supplied catalog specifications, indicative load
-              ranges, minimum order quantities, and regional dispatch scope.
+              Reference answers covering system types, indicative load ranges, standard
+              dimensions, minimum order quantities, and Maharashtra–Gujarat dispatch.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="min-w-0 lg:col-span-8">
-            <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] bg-[#F8FAFC]">
+          <ScrollReveal delay={90} className="min-w-0 lg:col-span-8">
+            <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] bg-white">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openId === item.id
                 const panelId = `${item.id}-panel`
                 const buttonId = `${item.id}-button`
 
                 return (
-                  <div key={item.id} className="bg-white">
+                  <div key={item.id}>
                     <h3>
                       <button
                         id={buttonId}
@@ -52,7 +53,7 @@ export default function FaqSection() {
                         className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0F172A]"
                       >
                         <span className="flex min-w-0 items-baseline gap-3">
-                          <span className="shrink-0 font-mono text-xs font-semibold text-slate-600">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-slate-500">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <span className="text-sm font-semibold leading-snug text-[#0F172A] sm:text-base">
@@ -82,7 +83,7 @@ export default function FaqSection() {
                 )
               })}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

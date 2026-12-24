@@ -1,53 +1,47 @@
-import { AlertCircle } from 'lucide-react'
 import { PRODUCTS } from '../data/products'
 import { BRAND, CATALOG_CONTENT } from '../data/siteContent'
 import ProductCard from './ProductCard'
+import ScrollReveal from './ScrollReveal'
 
 export default function ProductCatalog({ selectedProductId, onSelectProduct }) {
   return (
     <section
       id="catalog"
       aria-labelledby="catalog-heading"
-      className="border-b border-[#E2E8F0] bg-[#F8FAFC]"
+      className="border-b border-[#E2E8F0] bg-[#F4F6F8]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
             {CATALOG_CONTENT.eyebrow}
           </p>
           <h2
             id="catalog-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
+            className="mt-2.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
           >
             {CATALOG_CONTENT.heading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-700">
             {CATALOG_CONTENT.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((product) => (
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {PRODUCTS.map((product, idx) => (
             <ProductCard
               key={product.id}
               product={product}
               isSelected={selectedProductId === product.id}
               onRequestQuote={onSelectProduct}
+              revealDelay={(idx % 3) * 90}
             />
           ))}
         </div>
 
-        <div
-          role="note"
-          aria-label="Engineering capacity disclaimer"
-          className="mt-8 flex items-start gap-2.5 border border-[#E2E8F0] bg-white px-4 py-3 text-xs leading-relaxed text-slate-700"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold text-[#0F172A]">Engineering Note:</strong>{' '}
-            {BRAND.capacityDisclaimer}
-          </p>
-        </div>
+        <p className="mt-8 border-t border-[#E2E8F0] pt-4 text-xs leading-relaxed text-slate-600">
+          <strong className="font-semibold text-[#0F172A]">Capacity Note:</strong>{' '}
+          {BRAND.capacityDisclaimer}
+        </p>
       </div>
     </section>
   )

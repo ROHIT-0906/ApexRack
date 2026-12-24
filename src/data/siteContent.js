@@ -10,7 +10,7 @@ export const BRAND = {
     'Load-Tested Steel',
   ],
   demoDisclosure:
-    'Concept website for a fictional brand. Business credentials, capacity figures and performance claims are illustrative and require independent verification.',
+    'ApexRack Engineering is a fictional portfolio demonstration brand. Business credentials, performance metrics and product claims are illustrative and require verification before real-world publication.',
   capacityDisclaimer:
     'All listed capacities are indicative product ranges. Final permissible loads depend on the approved engineering design, dimensions, configuration, anchoring and applicable testing.',
   catalogUrl: '/catalog-2026.pdf',
@@ -18,61 +18,49 @@ export const BRAND = {
 }
 
 export const NAV_LINKS = [
-  { label: 'Catalog', href: '#catalog' },
-  { label: 'Manufacturing', href: '#manufacturing' },
-  { label: 'Why ApexRack', href: '#why-apexrack' },
-  { label: 'Process', href: '#process' },
-  { label: 'Coverage', href: '#coverage' },
+  { label: 'Products', href: '#catalog' },
+  { label: 'Capabilities', href: '#engineering' },
+  { label: 'Process', href: '#process-coverage' },
   { label: 'FAQ', href: '#faq' },
   { label: 'RFQ', href: '#rfq' },
 ]
 
 export const HERO_CONTENT = {
-  eyebrow: 'Manufactured in Thane–Bhiwandi Industrial Belt | Maharashtra & Gujarat',
   headline: 'Maximize Warehouse Floor Space by Up to 60% With Load-Tested Steel Racking',
   subheadline:
     'Direct manufacturer of heavy-duty pallet racks, mezzanine floors, and slotted angle systems. Custom site layout, fast dispatch, and turnkey installation.',
-  loadCalloutLabel: 'Rated Capacity Range:',
-  loadCalloutValue: 'Up to 3,000 kg / Level',
-  primaryCtaLabel: 'Request Custom Layout & Quote (WhatsApp)',
-  secondaryCtaLabel: 'Download 2026 Load-Spec Catalog (PDF)',
-  defaultWhatsAppMessage:
-    'Hello ApexRack Engineering, I would like to request a custom warehouse racking layout and quotation.',
+  primaryCtaLabel: 'Get Layout Quote',
+  secondaryCtaLabel: '2026 Catalog PDF',
   heroImage: {
     src: '/images/hero-warehouse-racking.webp',
-    width: 1200,
-    height: 799,
-    alt: 'High-bay industrial warehouse pallet racking aisle stacked with wrapped pallet loads',
-    referenceCode: 'FIG-01 // WAREHOUSE RACKING',
-    caption: 'Representative industrial imagery.',
+    width: 800,
+    height: 498,
+    alt: 'Bright industrial distribution warehouse aisle showing blue and orange heavy-duty selective pallet racking bays fully loaded with wrapped pallets',
+    caption: 'Representative industrial imagery. Photo: Cortes003 (Wikimedia Commons, CC BY-SA 3.0).',
   },
 }
 
 export const PROOF_BAR_ITEMS = [
   {
     id: 'manufacturing-years',
-    code: '01',
     value: '14+ Years',
     label: 'Manufacturing',
     isCapacityCallout: false,
   },
   {
     id: 'tested-load',
-    code: '02',
     value: 'Up to 3,000 kg',
     label: 'Tested Load/Level',
     isCapacityCallout: true,
   },
   {
     id: 'warehouses-fitted',
-    code: '03',
     value: '240+',
     label: 'Warehouses Fitted',
     isCapacityCallout: false,
   },
   {
     id: 'standard-dispatch',
-    code: '04',
     value: '10-Day',
     label: 'Standard Dispatch',
     isCapacityCallout: false,
@@ -81,183 +69,104 @@ export const PROOF_BAR_ITEMS = [
 
 export const CATALOG_CONTENT = {
   eyebrow: 'PRODUCT CATALOG // 06 INDUSTRIAL SYSTEMS',
-  heading: 'Load-Tested Warehouse Racking & Steel Storage Systems',
+  heading: 'Industrial Racking & Storage Catalog',
   subtitle:
-    'Engineered in our Thane–Bhiwandi facility for high-density industrial storage. Select any system below to prefill your custom RFQ.',
+    'Six standardized and custom-engineered steel storage systems. Select any product below to prefill your technical RFQ.',
 }
 
-export const RFQ_LOAD_OPTIONS = [
-  'Under 200 kg',
-  '500–1,000 kg',
-  '1,500+ kg',
-]
-
-export const RFQ_CONTENT = {
-  eyebrow: 'WHATSAPP RFQ // DIRECT ENGINEERING INQUIRY',
-  heading: 'Request Custom Warehouse Layout & Bulk Quote',
-  subtitle:
-    'Submit your system selection, warehouse scale, required shelf load, and delivery city to generate a structured technical inquiry.',
-  portfolioNotice:
-    'Portfolio Demonstration: ApexRack Engineering is a fictional brand created to showcase our website development capabilities. Form submissions are not sent to an actual manufacturer. WhatsApp integration can be activated for a real business upon deployment.',
-  whatsappUnavailableNote:
-    'Live WhatsApp submission is currently unavailable in this portfolio demonstration. Use the RFQ form below to generate and copy a formatted inquiry.',
-  highlights: [
-    'Custom site layout and bay configuration support',
-    '10-day standard dispatch across Maharashtra & Gujarat',
-    'Turnkey installation and floor anchoring coordination',
-  ],
-}
-
-export const MANUFACTURING_CONTENT = {
-  eyebrow: 'MANUFACTURING CAPABILITIES // THANE–BHIWANDI INDUSTRIAL BELT',
-  heading: 'Industrial Storage Manufacturing & Steel Processing',
+export const ENGINEERING_CONTENT = {
+  eyebrow: 'ENGINEERING & MANUFACTURING // THANE–BHIWANDI INDUSTRIAL BELT',
+  heading: 'Built in Our Fabrication Plant. Engineered for Warehouse Density.',
   intro:
-    'ApexRack Engineering manufactures pallet racking, structural mezzanines, shelving bays, and tubular steel pallets in the Thane–Bhiwandi Industrial Belt. Listed facility attributes represent concept-brand demo specifications.',
+    'As a direct manufacturer in the Thane–Bhiwandi Industrial Belt, ApexRack Engineering integrates cold-rolled and structural steel fabrication, in-house powder coating, custom warehouse layout engineering, and turnkey site installation across Maharashtra and Gujarat.',
   workshopImage: {
     src: '/images/steel-fabrication-workshop.webp',
-    width: 1040,
-    height: 694,
-    alt: 'Industrial metal workshop welding and structural steel fabrication scene',
-    referenceCode: 'FIG-02 // STEEL FABRICATION',
-    caption: 'Representative industrial imagery.',
+    width: 960,
+    height: 640,
+    alt: 'Industrial cold roll-forming steel fabrication line shaping structural racking profiles',
+    caption: 'Representative industrial fabrication imagery. Photo: Maxontony (Wikimedia Commons, CC BY-SA 4.0).',
   },
-  capabilities: [
-    {
-      code: 'CAP-01',
-      title: 'Steel Fabrication',
-      detail:
-        'Fabrication across cold-rolled steel sections, 14–16 Gauge CRCA steel, structural I-beams, structural H-beams, and welded mild steel tubular frames.',
-    },
-    {
-      code: 'CAP-02',
-      title: 'In-House Powder Coating Plant',
-      detail:
-        'Integrated powder finishing lines supporting epoxy powder coated (Blue/Orange) pallet rack finishes and grey powder finishes on slotted angle systems.',
-    },
-    {
-      code: 'CAP-03',
-      title: 'Load-Tested Steel',
-      detail:
-        'Structural components rated across indicative capacities from 80–150 kg shelf shelving up to 1,000–3,000 kg / level heavy-duty pallet racking.',
-    },
-    {
-      code: 'CAP-04',
-      title: 'Industrial Storage Manufacturing',
-      detail:
-        'Dedicated production across all six catalog systems with illustrative demo credentials including ISO 9001:2015 Certified and GST Registered status.',
-    },
-  ],
-}
-
-export const WHY_CHOOSE_CONTENT = {
-  eyebrow: 'ENGINEERING VALUE // DIRECT B2B SUPPLY',
-  heading: 'Why Industrial Buyers Choose ApexRack',
-  subtitle:
-    'Structured manufacturer accountability from bay configuration to site installation across Maharashtra and Gujarat.',
   pillars: [
     {
       code: '01',
-      icon: 'factory',
-      title: 'Direct Manufacturer',
-      description:
-        'Produced at our Thane–Bhiwandi Industrial Belt facility rather than sourced through multi-tier distributors, keeping specifications consistent across all six systems.',
+      title: 'Direct Steel Fabrication',
+      detail:
+        'In-house forming and fabrication across cold-rolled steel sections, 14–16 Gauge CRCA steel, structural I-beams, structural H-beams, and welded mild steel tubular frames.',
     },
     {
       code: '02',
-      icon: 'ruler',
-      title: 'Custom Warehouse Layouts',
-      description:
-        'Bay heights, beam depths, aisle clearances, and mezzanine spans tailored to your floor area to maximize usable warehouse storage space by up to 60%.',
+      title: 'In-House Powder Coating Plant',
+      detail:
+        'Controlled pre-treatment and powder finishing supporting epoxy powder coated (Blue/Orange) racking and grey powder finishes on slotted angle bays.',
     },
     {
       code: '03',
-      icon: 'clock',
-      title: 'Fast Dispatch',
-      description:
-        '10-day standard dispatch window (illustrative demo metric) for standard bay, shelving, and steel pallet configurations.',
+      title: 'Custom Warehouse Layouts & Load-Tested Steel',
+      detail:
+        'Bay heights, aisle clearances, and mezzanine spans tailored to maximize usable warehouse space by up to 60%, spanning 80 kg/shelf to 3,000 kg/level indicative capacities.',
     },
     {
       code: '04',
-      icon: 'wrench',
-      title: 'Turnkey Installation',
-      description:
-        'Coordinated delivery, on-site assembly, and floor anchoring matched to the approved engineering configuration.',
-    },
-    {
-      code: '05',
-      icon: 'truck',
-      title: 'Regional Dispatch Coverage',
-      description:
-        'Direct dispatch logistics serving industrial warehouses across Maharashtra and Gujarat from the Thane–Bhiwandi manufacturing belt.',
+      title: 'Fast Dispatch & Turnkey Installation',
+      detail:
+        '10-day standard dispatch window backed by coordinated on-site assembly and floor anchoring across Maharashtra and Gujarat.',
     },
   ],
 }
 
-export const PROCESS_CONTENT = {
-  eyebrow: 'PROJECT WORKFLOW // ILLUSTRATIVE 5-STEP SEQUENCE',
-  heading: 'Manufacturing & Installation Process',
-  disclaimer:
-    'Illustrative Workflow Notice: This five-step sequence illustrates the intended concept inquiry-to-installation flow and is not an independently audited operating procedure.',
+export const PROCESS_COVERAGE_CONTENT = {
+  eyebrow: 'PROCESS & SERVICE COVERAGE',
+  heading: 'From Layout Engineering to Site Installation',
+  subtitle:
+    'Structured four-stage project workflow and direct dispatch coverage across Maharashtra and Gujarat from the Thane–Bhiwandi Industrial Belt.',
+  workflowDisclaimer:
+    'Illustrative Workflow: This four-step sequence illustrates the concept inquiry-to-installation flow and is not an independently verified operating procedure.',
   steps: [
     {
       step: '01',
       title: 'Share warehouse requirements.',
       description:
-        'Submit your required storage system, approximate area or bay count, shelf load range, and city via the WhatsApp RFQ specification sheet.',
+        'Specify your required storage system, warehouse area or bay quantity, and delivery city via the RFQ specification form.',
     },
     {
       step: '02',
       title: 'Discuss layout and configuration.',
       description:
-        'Review warehouse dimensions, aisle clearance, upright heights, and mezzanine span requirements to align on a custom site layout.',
+        'Align on bay heights, depths, aisle widths, load-per-level ranges, or custom mezzanine spans.',
     },
     {
       step: '03',
       title: 'Review quotation and specifications.',
       description:
-        'Evaluate itemized pricing, steel grades, indicative load capacities, minimum order quantities, and project scope before order confirmation.',
+        'Evaluate steel gauges, finishes, indicative capacity tables, minimum order quantities, and project scope.',
     },
     {
       step: '04',
-      title: 'Manufacturing.',
+      title: 'Manufacturing, dispatch and installation.',
       description:
-        'Steel forming, structural fabrication, and epoxy or grey powder coating executed in the Thane–Bhiwandi Industrial Belt facility.',
-    },
-    {
-      step: '05',
-      title: 'Dispatch and installation.',
-      description:
-        'Coordinated dispatch across Maharashtra or Gujarat followed by turnkey site assembly and anchoring to approved layout drawings.',
+        'Fabrication and powder coating in Thane–Bhiwandi, followed by regional dispatch and turnkey on-site assembly.',
     },
   ],
-}
-
-export const COVERAGE_CONTENT = {
-  eyebrow: 'SERVICE COVERAGE // MANUFACTURING & DISPATCH',
-  heading: 'Manufactured in Thane–Bhiwandi. Dispatched Across Maharashtra & Gujarat.',
-  subtitle:
-    'Production and dispatch operations focus exclusively on the Thane–Bhiwandi Industrial Belt and warehouse corridors across Maharashtra and Gujarat.',
+  coverageEyebrow: 'REGIONAL SERVICE COVERAGE',
+  coverageHeading: 'Direct Factory Dispatch & Site Support',
   zones: [
     {
-      code: 'HUB // BASE',
+      tag: 'MANUFACTURING HUB',
       title: 'Thane–Bhiwandi Industrial Belt',
-      role: 'Manufacturing & In-House Powder Coating Plant',
       description:
-        'Primary steel fabrication, powder finishing, and dispatch staging hub for all six storage product lines.',
+        'Steel fabrication, in-house powder coating plant, and staging hub for all six storage systems.',
     },
     {
-      code: 'REGION // 01',
+      tag: 'DISPATCH & INSTALLATION',
       title: 'Maharashtra',
-      role: 'Statewide Industrial Dispatch & Installation',
       description:
-        'Direct supply of selective pallet racks, mezzanine floors, cantilever racks, longspan shelving, slotted angles, and steel pallets across Maharashtra.',
+        'Statewide dispatch and turnkey warehouse racking installation for industrial and logistics facilities.',
     },
     {
-      code: 'REGION // 02',
+      tag: 'DISPATCH & INSTALLATION',
       title: 'Gujarat',
-      role: 'Inter-State Industrial Dispatch & Installation',
       description:
-        'Scheduled dispatch and turnkey warehouse racking installation serving manufacturing and logistics facilities across Gujarat.',
+        'Direct factory dispatch and on-site installation across industrial corridors in Gujarat.',
     },
   ],
 }
@@ -279,7 +188,7 @@ export const FAQ_ITEMS = [
     id: 'faq-custom-layout',
     question: 'Do you provide custom warehouse layouts and engineered spans?',
     answer:
-      'Yes. Custom site layout and configuration are part of our project workflow, and Industrial Mezzanine Floors are custom engineered to your warehouse span. Use the RFQ form to share your approximate warehouse area or bay count and load requirements.',
+      'Yes. Custom site layout and configuration are part of our project workflow, and Industrial Mezzanine Floors are custom engineered to your warehouse span. Use the RFQ form to share your approximate warehouse area or bay count and delivery city.',
   },
   {
     id: 'faq-dimensions',
@@ -306,3 +215,14 @@ export const FAQ_ITEMS = [
       'Manufacturing takes place in the Thane–Bhiwandi Industrial Belt, with dispatch and installation coverage across Maharashtra and Gujarat.',
   },
 ]
+
+export const RFQ_CONTENT = {
+  eyebrow: 'REQUEST FOR QUOTATION // DIRECT INQUIRY',
+  heading: 'Request a Custom Warehouse Layout & Quotation',
+  subtitle:
+    'Enter your contact details, city or PIN code, required system, and approximate area or bay quantity to generate an inquiry.',
+  portfolioNotice:
+    'ApexRack Engineering is a fictional portfolio demonstration brand. Business credentials, performance metrics and product claims are illustrative and require verification before real-world publication.',
+  whatsappUnavailableNote:
+    'Live WhatsApp submission is currently disabled in this environment. Validate your inquiry below to preview and copy the formatted message.',
+}
