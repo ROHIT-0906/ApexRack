@@ -1,5 +1,5 @@
 import { CheckSquare, Factory, FileDown, Gauge, Info } from 'lucide-react'
-import { BRAND, HERO_CONTENT } from '../data/siteContent'
+import { BRAND, HERO_CONTENT, RFQ_CONTENT } from '../data/siteContent'
 import { getWhatsAppConfig } from '../utils/whatsapp'
 import WhatsAppButton from './ui/WhatsAppButton'
 
@@ -59,17 +59,19 @@ export default function HeroSection() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-3 border border-[#E2E8F0] bg-white px-3.5 py-2.5 font-mono text-xs text-slate-700"
+                className="mt-3 border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-700"
               >
                 <p className="flex items-start gap-2">
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F172A]" aria-hidden="true" />
                   <span>
-                    WhatsApp dispatch is disabled while{' '}
-                    <code className="bg-slate-100 px-1 text-[#0F172A]">
-                      VITE_WHATSAPP_NUMBER
-                    </code>{' '}
-                    in <code className="bg-slate-100 px-1 text-[#0F172A]">.env.local</code> is a
-                    placeholder.
+                    {RFQ_CONTENT.whatsappUnavailableNote}{' '}
+                    <a
+                      href="#rfq"
+                      className="font-semibold text-[#0F172A] underline underline-offset-2 hover:text-slate-600"
+                    >
+                      Open RFQ preview
+                    </a>
+                    .
                   </span>
                 </p>
               </div>

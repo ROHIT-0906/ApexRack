@@ -86,10 +86,30 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
   }
 
   const handleCopyMessage = async () => {
-    if (!generatedPreview?.rawMessage || !navigator.clipboard) return
+    const text = generatedPreview?.rawMessage
+    if (!text) return
+
     try {
-      await navigator.clipboard.writeText(generatedPreview.rawMessage)
-      setCopied(true)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        return
+      }
+    } catch {
+      // Fall through to execCommand fallback
+    }
+
+    try {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      const success = document.execCommand('copy')
+      document.body.removeChild(textarea)
+      setCopied(success)
     } catch {
       setCopied(false)
     }
@@ -338,22 +358,20 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
             type="button"
             disabled
             aria-disabled="true"
-            title="WhatsApp submission is disabled because VITE_WHATSAPP_NUMBER is not configured."
+            title="Live WhatsApp submission is currently unavailable in this portfolio demonstration."
             className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-5 py-3 text-sm font-semibold text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
           >
             <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-            <span>Submit via WhatsApp (Disabled)</span>
+            <span>WhatsApp Integration Coming Soon</span>
           </button>
         )}
       </div>
 
       {!isConfigured && (
-        <p className="mt-3 font-mono text-xs leading-relaxed text-slate-600">
-          WhatsApp submission is disabled because{' '}
-          <code className="bg-slate-100 px-1 text-[#0F172A]">VITE_WHATSAPP_NUMBER</code> in{' '}
-          <code className="bg-slate-100 px-1 text-[#0F172A]">.env.local</code> is set to a
-          placeholder. Use <strong>Validate &amp; Preview Inquiry</strong> above to verify field
-          validation and inspect the generated payload.
+        <p className="mt-3 text-xs leading-relaxed text-slate-600">
+          Live WhatsApp submission is currently unavailable in this portfolio demonstration. Use{' '}
+          <strong className="font-semibold text-[#0F172A]">Validate &amp; Preview Inquiry</strong>{' '}
+          above to test field validation, view the encoded message, or copy the generated inquiry.
         </p>
       )}
 
@@ -366,7 +384,7 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-              Generated WhatsApp Inquiry Payload
+              Generated WhatsApp Inquiry Preview
             </span>
             <button
               type="button"
@@ -387,18 +405,25 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
             </button>
           </div>
 
-          <p className="mt-3 break-words font-mono text-xs leading-relaxed text-[#0F172A]">
-            {generatedPreview.rawMessage}
-          </p>
+          <div className="mt-3 space-y-3">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                Formatted Inquiry Message
+              </p>
+              <p className="mt-1 break-words border border-[#E2E8F0] bg-white p-2.5 font-mono text-xs leading-relaxed text-[#0F172A]">
+                {generatedPreview.rawMessage}
+              </p>
+            </div>
 
-          <details className="mt-3 border-t border-[#E2E8F0] pt-2.5">
-            <summary className="cursor-pointer font-mono text-[11px] font-medium text-slate-600">
-              Inspect URL-encoded query parameter
-            </summary>
-            <p className="mt-2 break-all bg-white p-2.5 font-mono text-[11px] text-slate-700 border border-[#E2E8F0]">
-              ?text={generatedPreview.encodedMessage}
-            </p>
-          </details>
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                URL-Encoded Message Parameter
+              </p>
+              <p className="mt-1 break-all border border-[#E2E8F0] bg-white p-2.5 font-mono text-[11px] leading-relaxed text-slate-700">
+                {generatedPreview.encodedMessage}
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </form>

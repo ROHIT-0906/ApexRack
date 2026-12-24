@@ -97,6 +97,10 @@ export const RFQ_CONTENT = {
   heading: 'Request Custom Warehouse Layout & Bulk Quote',
   subtitle:
     'Submit your system selection, warehouse scale, required shelf load, and delivery city to generate a structured technical inquiry.',
+  portfolioNotice:
+    'Portfolio Demonstration: ApexRack Engineering is a fictional brand created to showcase our website development capabilities. Form submissions are not sent to an actual manufacturer. WhatsApp integration can be activated for a real business upon deployment.',
+  whatsappUnavailableNote:
+    'Live WhatsApp submission is currently unavailable in this portfolio demonstration. Use the RFQ form below to generate and copy a formatted inquiry.',
   highlights: [
     'Custom site layout and bay configuration support',
     '10-day standard dispatch across Maharashtra & Gujarat',

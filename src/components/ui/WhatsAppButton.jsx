@@ -22,7 +22,7 @@ export default function WhatsAppButton({
         type="button"
         disabled
         aria-disabled="true"
-        title="WhatsApp submission is disabled while VITE_WHATSAPP_NUMBER is set to a placeholder."
+        title="Live WhatsApp integration is unavailable in this portfolio demonstration."
         className={`${baseStyles} ${sizeStyles} cursor-not-allowed ${className}`.trim()}
       >
         <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
