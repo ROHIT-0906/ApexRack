@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertCircle, Check, ChevronDown, Copy, MessageSquare } from 'lucide-react'
+import { AlertCircle, ChevronDown, MessageSquare } from 'lucide-react'
 import { PRODUCTS } from '../data/products'
 import { RFQ_CONTENT } from '../data/siteContent'
 import {
@@ -15,8 +15,6 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
   const [city, setCity] = useState('')
   const [qtyArea, setQtyArea] = useState('')
   const [errors, setErrors] = useState({})
-  const [generatedPreview, setGeneratedPreview] = useState(null)
-  const [copied, setCopied] = useState(false)
 
   const { isConfigured } = getWhatsAppConfig()
   const systemIdError = selectedProductId ? undefined : errors.systemId
@@ -56,8 +54,7 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
     const nextErrors = validateFields()
     setErrors(nextErrors)
 
-    if (Object.keys(nextErrors).length > 0) {
-      setGeneratedPreview(null)
+    if (Object.keys(nextErrors).length > 0 || !isConfigured) {
       return
     }
 
@@ -72,48 +69,9 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
       qtyArea: qtyArea.trim(),
     })
 
-    const encodedMessage = encodeURIComponent(rawMessage)
     const whatsappUrl = buildWhatsAppUrl(rawMessage)
-
-    setGeneratedPreview({
-      rawMessage,
-      encodedMessage,
-      whatsappUrl,
-    })
-    setCopied(false)
-
-    if (isConfigured && whatsappUrl) {
+    if (whatsappUrl) {
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-    }
-  }
-
-  const handleCopyMessage = async () => {
-    const text = generatedPreview?.rawMessage
-    if (!text) return
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text)
-        setCopied(true)
-        return
-      }
-    } catch {
-      // Fall through to execCommand fallback
-    }
-
-    try {
-      const textarea = document.createElement('textarea')
-      textarea.value = text
-      textarea.setAttribute('readonly', '')
-      textarea.style.position = 'fixed'
-      textarea.style.opacity = '0'
-      document.body.appendChild(textarea)
-      textarea.select()
-      const success = document.execCommand('copy')
-      document.body.removeChild(textarea)
-      setCopied(success)
-    } catch {
-      setCopied(false)
     }
   }
 
@@ -303,7 +261,7 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
         </div>
       </ScrollReveal>
 
-      <ScrollReveal delay={140} className="mt-6 flex flex-col gap-3 border-t border-[#E2E8F0] pt-5 sm:flex-row sm:items-center">
+      <ScrollReveal delay={140} className="mt-6 border-t border-[#E2E8F0] pt-5">
         {isConfigured ? (
           <button
             type="submit"
@@ -313,84 +271,24 @@ export default function RFQForm({ selectedProductId = '', onProductChange }) {
             <span>Send Inquiry on WhatsApp</span>
           </button>
         ) : (
-          <>
-            <button
-              type="submit"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#0F172A] bg-[#0F172A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto"
-            >
-              <span>Validate &amp; Preview Inquiry</span>
-            </button>
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              title="Live WhatsApp submission is currently unavailable without a configured business number."
-              className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-5 py-3 text-sm font-semibold text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
-            >
-              <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-              <span>WhatsApp Integration Coming Soon</span>
-            </button>
-          </>
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Live WhatsApp submission is unavailable without a configured business number."
+            className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 border border-[#EA580C] bg-[#EA580C] px-6 py-3 text-sm font-semibold text-[#0F172A] opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] sm:w-auto"
+          >
+            <MessageSquare className="h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
+            <span>Send Inquiry on WhatsApp</span>
+          </button>
+        )}
+
+        {!isConfigured && (
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            {RFQ_CONTENT.whatsappUnavailableNote}
+          </p>
         )}
       </ScrollReveal>
-
-      {!isConfigured && (
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">
-          {RFQ_CONTENT.whatsappUnavailableNote}
-        </p>
-      )}
-
-      {generatedPreview && (
-        <div
-          role="region"
-          aria-live="polite"
-          aria-label="Generated WhatsApp inquiry preview"
-          className="mt-6 border border-[#E2E8F0] bg-white p-4"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-              Generated WhatsApp Inquiry Preview
-            </span>
-            <button
-              type="button"
-              onClick={handleCopyMessage}
-              className="inline-flex min-h-[32px] items-center gap-1.5 border border-[#CBD5E1] bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A] hover:border-[#0F172A]"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[#0F172A]" aria-hidden="true" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5 text-[#0F172A]" aria-hidden="true" />
-                  <span>Copy Message</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="mt-3 space-y-3">
-            <div>
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
-                Formatted Inquiry Message
-              </p>
-              <p className="mt-1 break-words border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 font-mono text-xs leading-relaxed text-[#0F172A]">
-                {generatedPreview.rawMessage}
-              </p>
-            </div>
-
-            <div>
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
-                URL-Encoded Message Parameter
-              </p>
-              <p className="mt-1 break-all border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 font-mono text-[11px] leading-relaxed text-slate-700">
-                {generatedPreview.encodedMessage}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </form>
   )
 }

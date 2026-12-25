@@ -224,5 +224,5 @@ export const RFQ_CONTENT = {
   portfolioNotice:
     'ApexRack Engineering is a fictional portfolio demonstration brand. Business credentials, performance metrics and product claims are illustrative and require verification before real-world publication.',
   whatsappUnavailableNote:
-    'Live WhatsApp submission is currently disabled in this environment. Validate your inquiry below to preview and copy the formatted message.',
+    'WhatsApp inquiry submission is unavailable because a valid recipient number is not configured.',
 }
